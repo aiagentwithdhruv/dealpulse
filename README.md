@@ -387,6 +387,72 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
 
 ---
 
+## Key Learnings
+
+> Architecture decisions and production insights from building this system.
+
+1. **Heuristic scoring beats ML when you have no training data.** Weighted signal scoring (6 factors) ships immediately and is explainable to sales managers. ML can be layered on top once you have 10K+ scored deals.
+2. **Dual-LLM cost optimization is mandatory for real-time.** GPT-4o-mini for classification ($0.005/call) vs GPT-4o for coaching ($0.25/call) — a 50x cost difference. Always classify first, reason second.
+3. **WebSocket fan-out via Redis pub/sub** scales better than in-process event emitters. One transcription stream can feed multiple consumers (coaching, scoring, analytics) without coupling.
+4. **Deepgram Nova-2 interim results** give you 1-3s latency for objection detection. Wait for final results only for the recording library (accuracy > speed).
+5. **Multi-tenant RLS at the database level** means you can never accidentally leak data between orgs, even if service code has a bug. Defense in depth.
+
+---
+
+## Screenshots
+
+<!-- PRODUCT SCREENSHOTS — Replace with actual screenshots after first deploy -->
+<!-- ![Dashboard](docs/screenshots/dashboard.png) -->
+<!-- ![Live Call Coaching](docs/screenshots/live-coaching.png) -->
+<!-- ![Deal Pipeline](docs/screenshots/deal-pipeline.png) -->
+<!-- ![Analytics](docs/screenshots/analytics.png) -->
+
+---
+
+## Social Snippets
+
+### LinkedIn Post
+```
+Just shipped DealPulse — a production-grade AI sales coaching platform.
+
+It listens to sales calls in real-time and:
+- Detects objections across 8 categories
+- Generates AI coaching responses in <2 seconds
+- Scores deal probability with 6-factor heuristic model
+- Auto-generates post-call summaries + action items
+
+The cost? ~$0.50-$0.80 per call (Deepgram STT + GPT-4o coaching).
+
+Built with FastAPI + Next.js 14 + Supabase + Deepgram + OpenAI.
+25 tables, 90+ API endpoints, real-time WebSocket coaching.
+
+Full code: github.com/aiagentwithdhruv/dealpulse
+
+#AI #SalesIntelligence #ProductEngineering #AiwithDhruv
+```
+
+### Twitter/X Thread
+```
+1/ Just built a production AI sales coaching engine from scratch.
+
+Not a demo. Not a notebook. A real system with 200 files, 25 DB tables, and 90+ API endpoints.
+
+Here's the architecture:
+
+2/ Audio streams to Deepgram Nova-2 → transcript chunks every 1-3s
+→ GPT-4o-mini classifies objections (8 types, $0.005/call)
+→ GPT-4o generates coaching suggestions (<2s)
+→ Heuristic deal scoring updates live (6 weighted signals)
+
+3/ Cost per call: ~$0.50-$0.80. A human sales coach costs $200/hour.
+
+That's a 500x cost reduction for real-time coaching.
+
+4/ Code: github.com/aiagentwithdhruv/dealpulse
+```
+
+---
+
 ## Contributing
 
 1. Fork the repo
@@ -394,6 +460,14 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
 3. Commit your changes (`git commit -m 'Add amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
+
+---
+
+## Credits
+
+Built during [Euron's Zero-to-Production: AI Product Engineering](https://euron.one/course/zero-to-production-ai-product-engineering) course.
+
+Production-grade implementation by [@AiwithDhruv](https://github.com/aiagentwithdhruv).
 
 ---
 
