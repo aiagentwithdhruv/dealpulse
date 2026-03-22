@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #0A66C2;
+  --brand-hover: #004182;
+  --bg: #F3F6F8;
+  --surface: #FFFFFF;
+  --border: #E5E7EB;
+  --input-border: #D1D5DB;
+  --text-primary: #111827;
+  --text-muted: #6B7280;
+  --success: #057642;
+  --warning: #B45309;
+  --error: #B91C1C;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--input-border);
+  border-radius: 3px;
+}
